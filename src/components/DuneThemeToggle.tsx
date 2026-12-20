@@ -17,35 +17,11 @@ const DuneThemeToggle: React.FC<DuneThemeToggleProps> = ({ isDarkMode, onToggle 
             <div className="relative w-full h-full flex items-center justify-center">
                 {/* Sun behind the planet (first half of orbit - top arc) */}
                 {!isDarkMode && (
-                    <motion.div
-                        className="absolute z-0"
-                        animate={{
-                            rotate: 360,
-                        }}
-                        transition={{
-                            duration: 8,
-                            repeat: Infinity,
-                            ease: "linear"
-                        }}
-                        style={{
-                            width: '200%',
-                            height: '200%',
-                            willChange: "transform"
-                        }}
+                    <div
+                        className="absolute z-0 animate-orbit-8"
+                        style={{ width: '200%', height: '200%' }}
                     >
-                        <motion.div
-                            className="absolute top-0 left-1/2 -translate-x-1/2"
-                            animate={{
-                                scale: [1, 1.15, 1],
-                                opacity: [0, 1, 1, 0, 0], // Visible during top half of orbit
-                            }}
-                            transition={{
-                                duration: 8,
-                                repeat: Infinity,
-                                ease: "linear",
-                                times: [0, 0.25, 0.5, 0.75, 1]
-                            }}
-                        >
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 animate-sun-back">
                             {/* Sun Glow */}
                             <div
                                 className="absolute inset-0 rounded-full blur-md"
@@ -74,35 +50,15 @@ const DuneThemeToggle: React.FC<DuneThemeToggleProps> = ({ isDarkMode, onToggle 
                                     }}
                                 />
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
                 )}
 
                 {/* Dune Planet - Always visible */}
-                <motion.div
-                    className="relative z-10"
-                    animate={{
-                        rotate: 360,
-                    }}
-                    transition={{
-                        duration: 30,
-                        repeat: Infinity,
-                        ease: "linear"
-                    }}
-                    style={{ willChange: "transform" }}
-                >
+                <div className="relative z-10 animate-orbit-30">
                     {/* Planet Glow */}
-                    <motion.div
-                        className="absolute inset-0 rounded-full blur-xl"
-                        animate={{
-                            opacity: isDarkMode ? [0.3, 0.5, 0.3] : [0.5, 0.7, 0.5],
-                            scale: isDarkMode ? [1, 1.1, 1] : [1.1, 1.2, 1.1],
-                        }}
-                        transition={{
-                            duration: 3,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
+                    <div
+                        className={`absolute inset-0 rounded-full blur-xl ${isDarkMode ? "animate-planet-glow-dark" : "animate-planet-glow-light"}`}
                         style={{
                             background: isDarkMode
                                 ? 'radial-gradient(circle, rgba(184, 115, 51, 0.6) 0%, transparent 70%)'
@@ -123,7 +79,7 @@ const DuneThemeToggle: React.FC<DuneThemeToggleProps> = ({ isDarkMode, onToggle 
                         />
 
                         {/* Texture overlay - sand dunes effect */}
-                        <motion.div
+                        <div
                             className="absolute inset-0 opacity-40"
                             style={{
                                 backgroundImage: `
@@ -166,39 +122,15 @@ const DuneThemeToggle: React.FC<DuneThemeToggleProps> = ({ isDarkMode, onToggle 
                             }}
                         />
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Sun in front of the planet (second half of orbit - bottom arc) */}
                 {!isDarkMode && (
-                    <motion.div
-                        className="absolute z-20"
-                        animate={{
-                            rotate: 360,
-                        }}
-                        transition={{
-                            duration: 8,
-                            repeat: Infinity,
-                            ease: "linear"
-                        }}
-                        style={{
-                            width: '200%',
-                            height: '200%',
-                            willChange: "transform"
-                        }}
+                    <div
+                        className="absolute z-20 animate-orbit-8"
+                        style={{ width: '200%', height: '200%' }}
                     >
-                        <motion.div
-                            className="absolute top-0 left-1/2 -translate-x-1/2"
-                            animate={{
-                                scale: [1, 1.15, 1],
-                                opacity: [0, 0, 1, 1, 0], // Visible during bottom half of orbit
-                            }}
-                            transition={{
-                                duration: 8,
-                                repeat: Infinity,
-                                ease: "linear",
-                                times: [0, 0.25, 0.5, 0.75, 1]
-                            }}
-                        >
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 animate-sun-front">
                             {/* Sun Glow */}
                             <div
                                 className="absolute inset-0 rounded-full blur-md"
@@ -227,8 +159,8 @@ const DuneThemeToggle: React.FC<DuneThemeToggleProps> = ({ isDarkMode, onToggle 
                                     }}
                                 />
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
                 )}
             </div>
 

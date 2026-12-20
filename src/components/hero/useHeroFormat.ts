@@ -2,7 +2,9 @@ import { useEffect, useState, type RefObject } from "react";
 import type { HeroFormat } from "./heroMedia";
 
 // Première estimation avant la mesure : le Hero fait environ 90 % de la hauteur de la fenêtre
-const guessFormat = (): HeroFormat => (window.innerWidth >= window.innerHeight * 0.9 ? "landscape" : "portrait");
+// (pré-rendu du build, sans fenêtre : paysage)
+const guessFormat = (): HeroFormat =>
+    typeof window === "undefined" || window.innerWidth >= window.innerHeight * 0.9 ? "landscape" : "portrait";
 
 /** Format de la vidéo selon le ratio réel du Hero : ≥ 1 → paysage, sinon portrait */
 export function useHeroFormat(ref: RefObject<HTMLElement | null>): HeroFormat {

@@ -14,6 +14,7 @@ const UniverseContext = createContext<UniverseContextType>({
 
 export const UniverseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [universe, setUniverse] = useState<Universe>(() => {
+        if (typeof window === 'undefined') return 'dune'; // pré-rendu du build
         const saved = localStorage.getItem('universe') as Universe;
         return saved || 'dune';
     });

@@ -4,8 +4,9 @@ import { MOUNT_DELAY_MS, REVEAL_SCROLL_PX, START_TIMEOUT_MS } from "./heroTimeli
 
 // Animations réduites, ou `?still` en développement pour vérifier le mode statique
 const startsStill = (): boolean =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    (import.meta.env.DEV && new URLSearchParams(window.location.search).has("still"));
+    typeof window !== "undefined" &&
+    (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    (import.meta.env.DEV && new URLSearchParams(window.location.search).has("still")));
 
 export interface HeroPlayback {
     state: PlaybackState;

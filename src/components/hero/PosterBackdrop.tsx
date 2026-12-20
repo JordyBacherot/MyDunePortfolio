@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { HeroVariantMedia } from "./heroMedia";
 import type { Phase } from "./heroPlayback";
 import { CROSSFADE_S } from "./heroTimeline";
+import { AV1_TYPE, usePreferAv1 } from "./usePreferAv1";
 
 interface PosterBackdropProps {
     media: HeroVariantMedia;
@@ -18,8 +19,6 @@ interface PosterBackdropProps {
 }
 
 const LAYER = "absolute inset-0 h-full w-full object-cover";
-// WebM en AV1 (profil Main, niveau 5.0 pour le 2560×1440) : sans décodeur AV1, le navigateur prend directement le MP4 H.264
-const AV1 = 'video/webm; codecs="av01.0.12M.08"';
 const FADE = { duration: CROSSFADE_S };
 
 /** Couches du fond : image de départ, image finale (sous la boucle), intro jouée une fois, boucle d'ambiance */
@@ -29,6 +28,8 @@ const PosterBackdrop = ({ media, variantKey, phase, paused, setIntroVideo, onInt
         if (video) setLoopVideo(video);
     }, []);
     const resting = phase === "loop" || phase === "still";
+    // WebM AV1 seulement avec un décodeur matériel, sinon MP4 H.264 (voir usePreferAv1)
+    const av1 = usePreferAv1();
 
     // La boucle ne tourne qu'à l'écran, onglet visible, sans pause demandée
     useEffect(() => {
@@ -43,6 +44,10 @@ const PosterBackdrop = ({ media, variantKey, phase, paused, setIntroVideo, onInt
             () => loopVideo.pause(),
         );
     }, [loopVideo, phase, paused]);
+
+    // Pré-rendu du build (SEO) : pas d'image, le thème et le format ne sont connus que dans le navigateur.
+    // Le client remplace ce HTML au démarrage et charge la bonne variante.
+    if (typeof window === "undefined") return <div className="absolute inset-0 z-0" aria-hidden="true" />;
 
     return (
         <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -75,7 +80,7 @@ const PosterBackdrop = ({ media, variantKey, phase, paused, setIntroVideo, onInt
                         onPlaying={onIntroPlaying}
                         onEnded={onIntroEnded}
                     >
-                        <source src={media.intro.webm} type={AV1} />
+                        {av1 && <source src={media.intro.webm} type={AV1_TYPE} />}
                         <source src={media.intro.mp4} type="video/mp4" onError={onMediaError} />
                     </motion.video>
                 )}
@@ -96,7 +101,7 @@ const PosterBackdrop = ({ media, variantKey, phase, paused, setIntroVideo, onInt
                         exit={{ opacity: 0 }}
                         transition={FADE}
                     >
-                        <source src={media.loop.webm} type={AV1} />
+                        {av1 && <source src={media.loop.webm} type={AV1_TYPE} />}
                         <source src={media.loop.mp4} type="video/mp4" onError={onMediaError} />
                     </motion.video>
                 )}

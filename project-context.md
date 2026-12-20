@@ -112,11 +112,12 @@ The hero poster has its own `--poster-*` tokens, aligned with `motion/src/palett
 - All user-facing strings accessed via `t.section.key`
 - Navigation keys mapped to French section IDs: `profile→profil`, `journey→parcours`, `skills→competences`, `projects→projets`
 
-### 5.2 Lazy Loading
+### 5.2 Prerendering (SEO) and Loading
 
-- `Experience`, `Skills`, `Projects`, `Contact`, `SandwormTrail` are `React.lazy()` loaded
-- Each wrapped in `<Suspense fallback={<SectionLoader />}>` (spinner)
-- Hero eagerly loaded for LCP; heavy canvas effects deferred 100ms
+- `npm run build` = client build → SSR build of `src/entry-server.tsx` (`react-dom/static` `prerender`) → `scripts/prerender.mjs` injects the page HTML into `dist/index.html`. Crawlers read the full text without running JS.
+- `main.tsx` uses `createRoot` (no hydration): the prerendered HTML is replaced on startup, because theme, universe and hero format come from the browser.
+- Sections are imported eagerly (small, needed at once; no Suspense spinner over the prerendered text).
+- Hero video mounts after `MOUNT_DELAY_MS`; the prerender renders no hero media (`PosterBackdrop` returns an empty layer without `window`).
 
 ### 5.3 Animations
 
@@ -151,7 +152,7 @@ Smooth scroll via `element.scrollIntoView({ behavior: 'smooth' })` in `Layout.ts
 
 ```bash
 npm run dev       # Vite dev server
-npm run build     # Production build
+npm run build     # Production build + prerender (dist/index.html contains the page HTML)
 npm run preview   # Preview prod build
 npm run lint      # ESLint
 npm run test      # Vitest (hero playback state machine, assets, title effect)
@@ -168,7 +169,8 @@ npm run test      # Vitest (hero playback state machine, assets, title effect)
 2. **All strings must use the `t` object** from `useLanguage()` — never hardcode user-facing text.
 3. **Respect the Dune color palette** — use `theme-*` Tailwind classes or `hsl(var(--theme-*))`, not arbitrary colors.
 4. **Keep section IDs in French** — they are anchor targets used by nav and CTAs.
-5. **Lazy-load new heavy components** — follow the `React.lazy()` + `Suspense` pattern in `App.tsx`.
+5. **Code must render without a browser** — the build prerenders the app in Node: no `window`, `document`, `localStorage` or `matchMedia` during render (only in effects, or behind `typeof window === 'undefined'`).
 6. **Animations use Framer Motion** — prefer `motion.*` components over raw CSS animations for entrance effects.
 7. **Dark mode is the default** — test both themes when making visual changes.
 8. **Use `cn()` from `@/lib/utils`** for conditional class merging.
+9. **Performance** — infinite loops in CSS keyframes (`index.css`, transform/opacity only), not Framer Motion `repeat: Infinity` (JS every frame); pause canvas loops off-screen with `gateCanvasAnimation`; no `backdrop-blur` on opaque surfaces or over animated canvases, no `mix-blend-mode` on fixed full-screen layers.

@@ -1,24 +1,18 @@
-import { Suspense, lazy } from 'react';
 import Layout from "@/components/Layout";
 import Hero from "@/components/Hero";
+import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
+import Projects from "@/components/Projects";
+import Contact from "@/components/Contact";
+import SandwormTrail from "@/components/SandwormTrail";
+import CyberBikeTrail from "@/components/CyberBikeTrail";
 import { Separator } from "@/components/ui/separator";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { UniverseProvider, useUniverse } from "@/contexts/UniverseContext";
 
-// Lazy load heavy components
-const Experience = lazy(() => import("@/components/Experience"));
-const Skills = lazy(() => import("@/components/Skills"));
-const Projects = lazy(() => import("@/components/Projects"));
-const Contact = lazy(() => import("@/components/Contact"));
-const SandwormTrail = lazy(() => import("@/components/SandwormTrail"));
-const CyberBikeTrail = lazy(() => import("@/components/CyberBikeTrail"));
+// Tout est chargé d'emblée (~13 ko gzip pour les sections et les effets, déjà importés statiquement par Skills) :
+// le texte est dans le HTML pré-rendu et le client le remplace sans passer par un indicateur de chargement.
 
-// Loading fallback
-const SectionLoader = () => (
-  <div className="w-full h-96 flex items-center justify-center">
-    <div className="w-12 h-12 rounded-full border-4 border-theme-accent border-t-transparent animate-spin" />
-  </div>
-);
 
 function MainContent() {
   const { universe } = useUniverse();
@@ -32,33 +26,23 @@ function MainContent() {
       <div className="relative w-full">
         {/* Mobile Vertical Effect - Visible only on mobile and tablet */}
         <div className="absolute inset-0 z-0 hidden max-lg:block pointer-events-none overflow-hidden">
-          <Suspense fallback={null}>
-            {universe === 'dune' ? (
-              <SandwormTrail variant="mobile-vertical" />
-            ) : (
-              <CyberBikeTrail variant="mobile-vertical" />
-            )}
-          </Suspense>
+          {universe === 'dune' ? (
+            <SandwormTrail variant="mobile-vertical" />
+          ) : (
+            <CyberBikeTrail variant="mobile-vertical" />
+          )}
         </div>
 
-        <Suspense fallback={<SectionLoader />}>
-          <Experience />
-        </Suspense>
+        <Experience />
         <Separator className="my-12 bg-theme-glow/10" />
 
-        <Suspense fallback={<SectionLoader />}>
-          <Skills />
-        </Suspense>
+        <Skills />
         <Separator className="my-12 bg-theme-glow/10" />
 
-        <Suspense fallback={<SectionLoader />}>
-          <Projects />
-        </Suspense>
+        <Projects />
         <Separator className="my-12 bg-theme-glow/10" />
 
-        <Suspense fallback={<SectionLoader />}>
-          <Contact />
-        </Suspense>
+        <Contact />
       </div>
     </Layout>
   );

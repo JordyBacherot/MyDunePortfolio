@@ -33,7 +33,7 @@ const Contact = () => {
         if (cooldown > 0) return;
 
         // Construct mailto link
-        const mailtoLink = `mailto:jordybacherot.@outlook.fr?subject=Contact de ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(
+        const mailtoLink = `mailto:jordy.bacherot@outlook.fr?subject=Contact de ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(
             `Nom: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
         )}`;
 
@@ -87,21 +87,16 @@ const Contact = () => {
 
             {/* Sand Storm Background Effect */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+                {/* Scintillement en CSS (compositeur). Grains répartis en left/top : l'ancien x/y en % (relatif aux 4 px du grain) les tassait dans le coin */}
                 {sectionInView && particles.map((particle) => (
-                    <motion.div
+                    <div
                         key={particle.id}
-                        className="absolute w-1 h-1 bg-theme-primary rounded-full"
-                        initial={{ x: `${particle.x}%`, y: `${particle.y}%`, opacity: 0 }}
-                        animate={{
-                            x: [`${particle.x}%`, `${particle.x + 20}%`, `${particle.x}%`],
-                            y: [`${particle.y}%`, `${particle.y + 30}%`, `${particle.y}%`],
-                            opacity: [0, 0.6, 0],
-                        }}
-                        transition={{
-                            duration: 8 + particle.delay,
-                            repeat: Infinity,
-                            delay: particle.delay,
-                            ease: "easeInOut",
+                        className="absolute w-1 h-1 bg-theme-primary rounded-full animate-sand-flicker"
+                        style={{
+                            left: `${particle.x}%`,
+                            top: `${particle.y}%`,
+                            animationDuration: `${8 + particle.delay}s`,
+                            animationDelay: `${particle.delay}s`,
                         }}
                     />
                 ))}
@@ -140,7 +135,7 @@ const Contact = () => {
                         {/* Social links card */}
                         <motion.div
                             whileHover={{ scale: 1.03, y: -5 }}
-                            className="bg-gradient-to-br from-theme-primary/10 to-theme-accent/5 dark:bg-theme-raised dark:shadow-[4px_4px_0_hsl(var(--theme-card-shadow))] p-6 rounded-2xl border border-theme-primary/20 backdrop-blur-sm hover:border-theme-accent/40 transition-all duration-500"
+                            className="bg-gradient-to-br from-theme-primary/10 to-theme-accent/5 dark:bg-theme-raised dark:shadow-[4px_4px_0_hsl(var(--theme-card-shadow))] p-6 rounded-2xl border border-theme-primary/20 backdrop-blur-sm dark:backdrop-blur-none hover:border-theme-accent/40 transition-all duration-500"
                         >
                             <h3 className="font-bold text-theme-primary mb-4 tracking-wider">{t.contact.networks}</h3>
                             <div className="flex gap-3">
@@ -204,7 +199,7 @@ const Contact = () => {
                             transition={{ type: "spring", stiffness: 300, damping: 30 }}
                         >
                             <form
-                                className="relative bg-gradient-to-br from-theme-base/40 to-theme-primary/5 p-8 md:p-10 rounded-3xl border-2 border-theme-primary/30 backdrop-blur-md shadow-2xl"
+                                className="relative bg-gradient-to-br from-theme-base/40 to-theme-primary/5 p-8 md:p-10 rounded-3xl border-2 border-theme-primary/30 backdrop-blur-sm shadow-2xl"
                                 onSubmit={handleSubmit}
                             >
                                 {/* Spice glow effect */}
@@ -274,17 +269,7 @@ const Contact = () => {
                                         >
                                             {/* Animated background */}
                                             {cooldown === 0 && sectionInView && (
-                                                <motion.div
-                                                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                                                    animate={{
-                                                        x: ["-100%", "100%"],
-                                                    }}
-                                                    transition={{
-                                                        duration: 2,
-                                                        repeat: Infinity,
-                                                        ease: "linear",
-                                                    }}
-                                                />
+                                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
                                             )}
                                             <span className="relative z-10 flex items-center justify-center gap-3">
                                                 <Send size={18} />

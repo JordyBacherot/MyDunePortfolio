@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 
 type SideDecorationProps = {
@@ -11,6 +11,8 @@ type SideDecorationProps = {
 
 const SideDecoration = ({ side, variant, mode = 'dune', showParticles = true, className = '' }: SideDecorationProps) => {
     const ref = useRef(null);
+    // Les particules en boucle (animées en JS par Framer Motion) ne tournent que quand la décoration est à l'écran
+    const inView = useInView(ref, { margin: "10% 0px" });
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start end", "end start"]
@@ -145,7 +147,7 @@ const SideDecoration = ({ side, variant, mode = 'dune', showParticles = true, cl
             {mode === 'dune' && (
                 <>
                     {/* Particles */}
-                    {showParticles && particles.map((p) => (
+                    {showParticles && inView && particles.map((p) => (
                         <motion.div
                             key={p.id}
                             className="absolute rounded-full bg-theme-accent z-10"
@@ -185,7 +187,7 @@ const SideDecoration = ({ side, variant, mode = 'dune', showParticles = true, cl
             {mode === 'geometry' && (
                 <div className="absolute inset-0 opacity-30">
                     <svg className="w-full h-full">
-                        {particles.map((p) => (
+                        {inView && particles.map((p) => (
                             <motion.g
                                 key={p.id}
                                 initial={{ x: `${p.x}%`, y: `${p.y}%` }}
@@ -213,7 +215,7 @@ const SideDecoration = ({ side, variant, mode = 'dune', showParticles = true, cl
             {/* --- STORM MODE (Contact) - Slower --- */}
             {mode === 'storm' && (
                 <div className="absolute inset-0">
-                    {particles.map((p) => (
+                    {inView && particles.map((p) => (
                         <motion.div
                             key={p.id}
                             className="absolute h-[1px] bg-gradient-to-r from-transparent via-theme-primary to-transparent"

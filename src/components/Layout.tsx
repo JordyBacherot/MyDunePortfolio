@@ -15,7 +15,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     const { scrollYProgress } = useScroll();
     const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
     // Initialize from localStorage with dark mode as default
+    // (typeof window : le pré-rendu du build, sans navigateur, prend le sombre par défaut)
     const [isDarkMode, setIsDarkMode] = useState(() => {
+        if (typeof window === 'undefined') return true;
         const savedTheme = localStorage.getItem('theme');
         return savedTheme !== 'light'; // Default to dark mode
     });
@@ -45,11 +47,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 }}
             />
 
-            {/* Grain Effect - Static layer, no transforms needed */}
-            <div className="fixed inset-0 pointer-events-none opacity-[0.04] mix-blend-overlay z-50"
+            {/* Grain : tuile de 200 px répétée (bruit calculé une seule fois). Sans mix-blend-mode : un calque fixe
+                en mode de fusion obligeait à recomposer tout l'écran à chaque image (vidéo, canvas, défilement) */}
+            <div className="fixed inset-0 pointer-events-none opacity-[0.035] z-50"
                 style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-                    transform: 'translateZ(0)' // Force GPU layer
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+                    backgroundSize: '200px 200px',
                 }}>
             </div>
 

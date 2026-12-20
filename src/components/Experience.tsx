@@ -32,7 +32,7 @@ const TimelineCard = ({ exp, index }: { exp: ExperienceItem; index: number }) =>
 
             {/* Inner Content */}
             <div className={cn(
-                "relative bg-theme-base/40 dark:bg-theme-raised backdrop-blur-sm border rounded-xl p-[1px] overflow-hidden group-hover/card:bg-theme-base dark:group-hover/card:bg-theme-raised group-hover/card:border-transparent transition-colors duration-500",
+                "relative bg-theme-base/40 dark:bg-theme-raised backdrop-blur-sm dark:backdrop-blur-none border rounded-xl p-[1px] overflow-hidden group-hover/card:bg-theme-base dark:group-hover/card:bg-theme-raised group-hover/card:border-transparent transition-colors duration-500",
                 exp.highlight ? "border-theme-accent/50" : "border-theme-primary/20",
             )}>
                 <div className={cn(

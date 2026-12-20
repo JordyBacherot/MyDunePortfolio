@@ -43,7 +43,7 @@ const Projects = () => {
                         >
                             <div className="relative w-full h-full cursor-pointer transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
                                 {/* Front Face */}
-                                <div className="absolute inset-0 [backface-visibility:hidden] bg-theme-base/40 dark:bg-theme-raised backdrop-blur-md border border-theme-primary/20 rounded-xl p-6 flex flex-col justify-center items-center text-center shadow-lg shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] dark:shadow-[4px_4px_0_hsl(var(--theme-card-shadow))] group-hover:shadow-[0_0_30px_hsl(var(--theme-ember)/0.15),inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                                <div className="absolute inset-0 [backface-visibility:hidden] bg-theme-base/40 dark:bg-theme-raised backdrop-blur-sm dark:backdrop-blur-none border border-theme-primary/20 rounded-xl p-6 flex flex-col justify-center items-center text-center shadow-lg shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] dark:shadow-[4px_4px_0_hsl(var(--theme-card-shadow))] group-hover:shadow-[0_0_30px_hsl(var(--theme-ember)/0.15),inset_0_1px_1px_rgba(255,255,255,0.05)]">
                                     <div className="h-2 w-full absolute top-0 left-0 bg-gradient-to-r from-theme-primary to-theme-accent opacity-50 rounded-t-xl" />
 
                                     <h3 className="text-lg md:text-xl font-bold text-theme-surface mb-2 group-hover:text-theme-accent transition-colors duration-300 line-clamp-3">
@@ -66,7 +66,7 @@ const Projects = () => {
                                 </div>
 
                                 {/* Back Face */}
-                                <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-theme-base/90 dark:bg-theme-raised backdrop-blur-xl border border-theme-accent/50 rounded-xl p-6 flex flex-col justify-between items-center text-center shadow-[0_0_30px_hsl(var(--theme-ember)/0.2),inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                                <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-theme-base/90 dark:bg-theme-raised border border-theme-accent/50 rounded-xl p-6 flex flex-col justify-between items-center text-center shadow-[0_0_30px_hsl(var(--theme-ember)/0.2),inset_0_1px_1px_rgba(255,255,255,0.05)]">
                                     <h3 className="text-xl font-bold text-theme-accent mb-2 shrink-0">
                                         {t.projects.details}
                                     </h3>

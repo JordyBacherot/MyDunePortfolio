@@ -154,12 +154,15 @@ const SpiceEffect = () => {
         let running = false;
         let frame = 0;
         let last = 0;
+        // 30 images/s sur mobile (comme le ver) : le mouvement suit dt, seule la cadence baisse
+        const minFrameMs = mobile ? 1000 / 30 - 2 : 0;
         const loop = (now: number) => {
+            if (running) frame = requestAnimationFrame(loop);
+            if (last && now - last < minFrameMs) return;
             const dt = last ? Math.min(3, (now - last) / (1000 / 60)) : 1;
             last = now;
             step(dt);
             draw();
-            if (running) frame = requestAnimationFrame(loop);
         };
         const start = () => {
             if (running || reduced) return;
@@ -174,7 +177,8 @@ const SpiceEffect = () => {
 
         // La section grandit quand ses cartes se chargent : on suit sa taille réelle
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            // Grains flous : la pleine densité d'un écran de téléphone (×3) quadruplait le remplissage pour rien
+            const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
             width = parent.clientWidth;
             height = parent.clientHeight;
             canvas.width = Math.round(width * dpr);

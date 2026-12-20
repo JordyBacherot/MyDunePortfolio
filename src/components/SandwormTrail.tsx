@@ -342,15 +342,30 @@ const SandwormTrail = ({ variant = 'desktop-horizontal' }: SandwormTrailProps) =
                     bodyCanvas.width = canvas.width;
                     bodyCanvas.height = canvas.height;
                 }
-                bodyCtx.clearRect(0, 0, bodyCanvas.width, bodyCanvas.height);
-                for (let i = segments.length - 1; i >= 0; i--) {
-                    const s = segments[i];
-                    const size = s.size * (1 - (i / segmentCount) * 0.3);
-                    bodyCtx.drawImage(segmentCanvas, s.x - size, s.y - size, size * 2, size * 2);
+                // Seule la zone qui entoure le ver est effacée et recopiée : sur mobile, le canvas couvre toute
+                // la hauteur des sections et une copie pleine à chaque image saturait le processeur
+                let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                for (const s of segments) {
+                    if (s.x - s.size < minX) minX = s.x - s.size;
+                    if (s.y - s.size < minY) minY = s.y - s.size;
+                    if (s.x + s.size > maxX) maxX = s.x + s.size;
+                    if (s.y + s.size > maxY) maxY = s.y + s.size;
                 }
-                ctx.globalAlpha = wormOpacity;
-                ctx.drawImage(bodyCanvas, 0, 0);
-                ctx.globalAlpha = 1.0;
+                const x0 = Math.max(0, Math.floor(minX));
+                const y0 = Math.max(0, Math.floor(minY));
+                const bw = Math.min(bodyCanvas.width, Math.ceil(maxX)) - x0;
+                const bh = Math.min(bodyCanvas.height, Math.ceil(maxY)) - y0;
+                if (bw > 0 && bh > 0) {
+                    bodyCtx.clearRect(x0, y0, bw, bh);
+                    for (let i = segments.length - 1; i >= 0; i--) {
+                        const s = segments[i];
+                        const size = s.size * (1 - (i / segmentCount) * 0.3);
+                        bodyCtx.drawImage(segmentCanvas, s.x - size, s.y - size, size * 2, size * 2);
+                    }
+                    ctx.globalAlpha = wormOpacity;
+                    ctx.drawImage(bodyCanvas, x0, y0, bw, bh, x0, y0, bw, bh);
+                    ctx.globalAlpha = 1.0;
+                }
 
                 // Draw Head (Circular Mouth)
                 const headX = wormX;

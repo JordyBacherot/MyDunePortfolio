@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -122,7 +120,6 @@
 
   .universe-cyberpunk {
     --font-heading: 'Cyberpunk', sans-serif;
-    --font-body: 'Space Grotesk', sans-serif;
 
     /* Enforce Light text for High Contrast in Cyberpunk mode */
     --foreground: 0 0% 95%;
@@ -165,5 +162,64 @@
 @layer utilities {
   .font-dune {
     font-family: 'Dune Rise', sans-serif;
+  }
+}
+
+/* Animations perpétuelles en CSS pur (transform/opacity) : jouées par le compositeur, sans JS à chaque image */
+@layer utilities {
+  .animate-orbit-8 { animation: orbit 8s linear infinite; }
+  .animate-orbit-30 { animation: orbit 30s linear infinite; }
+  .animate-sun-back { animation: sun-back 8s linear infinite; }
+  .animate-sun-front { animation: sun-front 8s linear infinite; }
+  .animate-planet-glow-dark { animation: planet-glow-dark 3s ease-in-out infinite; }
+  .animate-planet-glow-light { animation: planet-glow-light 3s ease-in-out infinite; }
+  .animate-shimmer { animation: shimmer 2s linear infinite; }
+  .animate-sand-flicker { animation: sand-flicker 8s ease-in-out infinite both; }
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sun-back {
+  0% { transform: scale(1); opacity: 0; }
+  25% { opacity: 1; }
+  50% { transform: scale(1.15); opacity: 1; }
+  75% { opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes sun-front {
+  0% { transform: scale(1); opacity: 0; }
+  25% { opacity: 0; }
+  50% { transform: scale(1.15); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes planet-glow-dark {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+@keyframes planet-glow-light {
+  0%, 100% { opacity: 0.5; transform: scale(1.1); }
+  50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes sand-flicker {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-8, .animate-orbit-30, .animate-sun-back, .animate-sun-front,
+  .animate-planet-glow-dark, .animate-planet-glow-light, .animate-shimmer, .animate-sand-flicker {
+    animation: none;
   }
 }
